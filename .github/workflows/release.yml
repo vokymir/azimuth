@@ -18,6 +18,14 @@ jobs:
           release: dev-2026-10
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # Odin links js_wasm32 with `wasm-ld`, which must be on PATH
+      - name: Install wasm-ld
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lld
+          command -v wasm-ld || sudo ln -s "$(ls /usr/lib/llvm-*/bin/wasm-ld | sort -V | tail -1)" /usr/local/bin/wasm-ld
+          wasm-ld --version
+
       # builds src/web/app.wasm and copies the matching odin.js next to it
       - name: Build
         run: ./src/build.sh

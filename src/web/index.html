@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" href="data:,">
+		<title>Azimut hra - Voky, 55. ph RR Přeštice</title>
+
+		<link rel="stylesheet" href="index.css">
+
+		<script src="odin.js"></script>
+		<script type="module" src="index.js" async></script>
+	</head>
+
+	<body>
+		<main>
+			<h1>Rychlotvorba Azimuth-hry</h1>
+
+			<div id="wrapper">
+				<h2><label for="file">Nahrajte export z mapy</label></h2>
+				<form>
+					<input id="file" type="file" name="file" accept=".gpx" required>
+					<input id="SUBMITBUTTON" type="submit" value="Vytvořit hru">
+				</form>
+			</div>
+
+			<section id="result" aria-labelledby="result-title" hidden>
+				<h2 id="result-title" tabindex="-1">Výsledek</h2>
+				<ul id="lines"></ul>
+				<p id="copied" role="status"></p>
+				<div id="actions">
+					<button id="download">Stáhnout</button>
+					<button id="copy">Kopírovat</button>
+				</div>
+			</section>
+
+			<details open>
+				<summary><h2>Jak se to hraje?</h2></summary>
+				<ul>
+					<li>Vymezíte hrací pole, do kterého umístíte "orientační body", každý označíte unikátním
+						číslem/písmenem/symbolem</li>
+					<li>Úkolem hráčů je to, že:
+						<ul class="pointsLeft">
+							<li>Začnou na určeném místě a dostanou papír s instrukcemi</li>
+							<li>Každá instrukce říká, pod jakým azimutem a kolik metrů musí jít</li>
+							<li>Všechny instrukce postupně splní a tím dojdou k nějakému orientačnímu bodu</li>
+							<li>Nahlásí bod ke kterému se dostali, dozví se, jestli se trefili</li>
+						</ul></li>
+					<li>Hráči mají k dispozici kompas (buzolu) a vyznačený úsek o známé vzdálenosti</li>
+					<li>Mohou si tím spočítat přibližnou délku svého kroku (čím delší úsek, tím nepřesnější budou)</li>
+					<li>Dá se dobře hrát třeba na louce, větší vzdálenosti už budou problémové</li>
+				</ul>
+			</details>
+
+			<details open>
+				<summary><h2>Jak to funguje</h2></summary>
+				<ul>
+					<li>Nahrajte GPX soubor</li>
+					<li>Klikněte na tlačítko <b>Vytvořit hru</b></li>
+					<li>Dostanete přesný azimut a vzdálenost mezi každými dvěma po sobě jdoucími body.</li>
+					<li>Můžete si text zkopírovat, anebo jej stáhnout.</li>
+				</ul>
+			</details>
+
+			<details>
+				<summary><h2>Jak získat GPX soubor v Mapách.COM (dříve .cz)</h2></summary>
+				Aktuální k červnu 2024.
+				<ul>
+					<li>Jděte do <a href="https://mapy.com/" target="_blank">Map.COM</a></li>
+					<li>Přihlašte se (nutné)</li>
+					<li>Klikněte na <i>Moje mapy</i> a pak <i>Vytvořit složku</i></li>
+					<li>Když teď půjdete do mapy a kliknete na nějaké místo, objeví se možnost jej uložit (ikona hvězdy) - uložte
+						jej do správné složky</li>
+					<li>Postupně si tak přidejte všechny body do složky</li>
+					<li>Vraťte se do složky (Moje mapy > Místa a trasy > Vaše složka).</li>
+					<li>Seřaďte body do pořadí, v kterém se mají procházet</li>
+					<li>Kliknutím na tlačítko <i>Exportovat</i> a následným potvrzením si stáhnete GPX soubor</li>
+				</ul>
+			</details>
+
+			<details>
+				<summary><h2>Jak získat GPX soubor v mapách Google</h2></summary>
+				Aktuální k červnu 2024.
+				<ul>
+					<li>Jděte do <a href="https://maps.google.com/" target="_blank">map Google</a> a vytvořte trasu (nezáleží jestli
+						pěší, automobilovou, turistickou,...)</li>
+					<li>Klikněte na <i>Kopírovat odkaz</i> (případně něco jako Nabídka > Sdílet nebo vložit mapu > Kopírovat odkaz)</li>
+					<li>Jděte na stránku <a href="https://mapstogpx.com/" target="_blank">MapsToGPX.com</a> a vložte zkopírovaný
+						odkaz do bílého
+						boxu</li>
+					<li><b>**!**</b>Pokud něco nefunguje, ujistěte se, že v Advanced Settings je vybráno <i>Create Start/End
+						Waypoints</i> a <i>GPX Output</i> (můžete vybrat víc věcí, ale tohle musí být vybrané, aby to fungovalo)
+					- mělo by to ale být zaškrtlé automaticky.</li>
+					<li>Klikněte na růžové tlačítko <i>Let's go</i> a stáhne se vám GPX soubor</li>
+				</ul>
+			</details>
+
+			<details>
+				<summary><h2>Nehotovosti</h2></summary>
+				<ul>
+					<li>Nedá se měnit pořadí bodů, všechno vychází z nahraného souboru,
+						tzn. když chcete něco upravit, musíte zpátky do mapy.</li>
+					<li>Nedají se vkládat vlastní body, ale stejně myslím, že přes mapu je
+						to jednodušší, než opisovat 10 desetinných čísel u souřadnic.</li>
+					<li>Ještě mám v plánu možná přidat auto-generování bodů, pokud se zadá
+						oblast, ve které se mají nacházet.</li>
+					<li>Anebo spíš že se zadá startovní bod a koncový bod a kolik jich má
+						být mezi nimi a jaká bude celková vzdálenost a ono to samo vymyslí
+						nějaké body.</li>
+				</ul>
+				Vlastně se to dá shrnout tak, že aktuální stránka umožňuje pouze
+				konvertovat soubor z map, ale časem se z tohohle možná stane
+				<i>plnohodnotný</i> editor azimut hry.
+			</details>
+		</main>
+
+		<footer>
+			<p>Vytvořil <a href="https://jakubvokoun.eu/cs">Voky</a> z <a href="https://prestice.royalrangers.cz" target="_blank">55. přední hlídky Royal Rangeres
+					Přeštice</a></p>
+			<p>Projekt na <a href="https://github.com/vokymir/azimuth">GITHUBu</a>, nápady na nové funkce pište <a href="https://github.com/vokymir/azimuth/discussions/categories/ideas-n%C3%A1pady-na-nov%C3%A9-funkce">SEM</a>,
+				případně další věci <a href="https://github.com/vokymir/azimuth/discussions">přibližně taky sem</a>.</p>
+		</footer>
+	</body>
+</html>

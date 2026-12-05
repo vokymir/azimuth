@@ -3,5 +3,5 @@
  More about the game at the link.
 
 ## Website
- https://vokymir.eu.pythonanywhere.com/
+ https://jakubvokoun.eu/azimuth/
  You can find the game on this link.

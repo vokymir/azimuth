@@ -1,0 +1,34 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: laytan/setup-odin@v2
+        with:
+          release: dev-2026-10
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # builds src/web/app.wasm and copies the matching odin.js next to it
+      - name: Build
+        run: ./src/build.sh
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd src/web && zip -r ../../azimuth-web.zip .)
+          sha=$(sha256sum azimuth-web.zip | cut -d' ' -f1)
+          echo "azimuth-web.zip sha256: $sha"
+          gh release create "$GITHUB_REF_NAME" --generate-notes \
+            --notes "azimuth-web.zip sha256: \`$sha\`" \
+            src/web/* azimuth-web.zip
